@@ -9,8 +9,8 @@
 ### TODO
 
 * Android 版本的打包。
-* 支持上传到 TestFlight、Fir.im、蒲公英 等等。
-* 记录环境信息，包括：Unity3d 版本、Xcode 版本、Ruby/Python 版本。
+* 支持上传到 Fir.im、蒲公英 等等。
+* 记录环境信息，包括：Unity3d 版本、Xcode 版本、Ruby 版本。
 * 记录所有程序输出的日志，方便查找错误。
 * 可以使用指定版本构建。
 * 计时，记录每一步消耗的时间。
@@ -24,7 +24,7 @@ Ruby 本身用起来非常简单，OS X 自带的 Ruby 版本 2.0.0，已经非�
 
 提示：使用 `ls` 这种语法调用时请不要使用中文路径，中文在路径中会消失，而不管 Ruby 源文件是否是 utf-8 编码。
 
-提示：在使用字符串时需要双引号使用，以方便在其中嵌入变量，同时应对所有命令中变化的值使用 \\\" 引用，防止为空时出错。此处不应使用 \\\'，在 shell 中，\\\' 并不会对字符串中的内容进行转义！
+提示：在使用字符串时需要双引号使用，以方便在其中嵌入变量，同时应对所有命令中变化的值使用 " 引用，防止为空时出错。此处不应使用 '，在 shell 中，' 并不会对字符串中的内容进行转义！
 
 ### Unity3d
 
@@ -79,6 +79,17 @@ mobileprovision 安装很简单，将其拷贝到 `~/Library/MobileDevice/Provis
 命令获取。
 但是在 Ruby 中直接调用并不会获取正确的结果，所以此处使用 `nokogiri` xml 库来读取 UUID。
 
+#### iOS 布署方式
+
+* app-store 是发布到 App Store 的方式（注意：TestFlight 使用的是 app-store，而不是 ad-hoc）。
+* ad-hoc 是发布给其他人使用的方式。
+* development 是开发者布署到自己的测试设备上的方式。
+
+提示：提交到 iTunes Connect 中的应用的 Build 版本号每一个都要不一样，否则会提示重复，所以在每次构建前都要设置 --build-version 参数。
+因为这个 Build 版本号存放在 Xcode 项目的 Info.plist 中，可以使用 PlistBuddy 修改。
+
+提示：在构建 app-store 与 ad-hoc 时要求的 exportOptionsPlist 中有一个 team ID，可以从导入的 P12 中直接提取。
+
 ## Source Code
 
 GitHub: [networm/Infinity.Build](https://github.com/networm/Infinity.Build)
@@ -101,8 +112,10 @@ MIT LICENSE
 
 [ruby - How do I parse a YAML file? - Stack Overflow](http://stackoverflow.com/questions/3877004/how-do-i-parse-a-yaml-file)
 
-[YAML.rb is YAML for Ruby | Cookbook](http://yaml.org/YAML_for_ruby.html)
+[YAML.rb is YAML for Ruby \| Cookbook](http://yaml.org/YAML_for_ruby.html)
 
 [iOSprovisioningprofiles/mobileprovisioning.rb at master · KONDENSATOR/iOSprovisioningprofiles](https://github.com/KONDENSATOR/iOSprovisioningprofiles/blob/master/mobileprovisioning.rb)
 
 [Class: OptionParser (Ruby 2.0.0)](http://ruby-doc.org/stdlib-2.0.0/libdoc/optparse/rdoc/OptionParser.html)
+
+[详解Shell脚本实现iOS自动化编译打包提交 - Just My Blog](http://zackzheng.info/blog/2015/12/27/an-automated-script-for-building-archiving-submission-sending-emails/)
